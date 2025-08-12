@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNU General Public License v3 - Penjelasan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .nav-tab:hover,
+        .nav-tab.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #2c3e50;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #34495e;
+            font-size: 1.5rem;
+            margin: 25px 0 15px 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .key-point {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .key-point:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .key-point h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .pros,
+        .cons {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pros {
+            border-left: 5px solid #27ae60;
+        }
+
+        .cons {
+            border-left: 5px solid #e74c3c;
+        }
+
+        .pros h4 {
+            color: #27ae60;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .cons h4 {
+            color: #e74c3c;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .warning {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b6b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .warning h4 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .comparison-table {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-tabs {
+                gap: 5px;
+            }
+
+            .nav-tab {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>GNU General Public License v3</h1>
+            <p>Memahami Lisensi Open Source yang Paling Populer</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('overview')">Gambaran Umum</button>
+            <button class="nav-tab" onclick="showSection('freedoms')">Kebebasan</button>
+            <button class="nav-tab" onclick="showSection('obligations')">Kewajiban</button>
+            <button class="nav-tab" onclick="showSection('terms')">Ketentuan Penting</button>
+            <button class="nav-tab" onclick="showSection('comparison')">Perbandingan</button>
+            <button class="nav-tab" onclick="showSection('implementation')">Implementasi</button>
+        </div>
+
+        <div class="content">
+            <!-- Overview Section -->
+            <div id="overview" class="section active">
+                <h2>Gambaran Umum GPL v3</h2>
+                
+                <div class="highlight">
+                    <h4>Apa itu GNU GPL v3?</h4>
+                    <p>GNU General Public License versi 3 adalah lisensi copyleft yang dirancang oleh Free Software Foundation untuk melindungi kebebasan pengguna software. Lisensi ini memastikan bahwa software tetap bebas dan terbuka untuk semua pengguna.</p>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-point">
+                        <h4>🔓 Free Software</h4>
+                        <p>"Free" dalam konteks ini mengacu pada kebebasan, bukan gratis. Software dapat dijual, tetapi kebebasan pengguna harus tetap terjaga.</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>🔄 Copyleft</h4>
+                        <p>Setiap distribusi harus menggunakan lisensi yang sama, memastikan kebebasan tetap terjaga di semua turunan software.</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>📖 Source Code</h4>
+                        <p>Akses ke source code dijamin untuk semua pengguna, memungkinkan modifikasi dan pembelajaran.</p>
+                    </div>
+                </div>
+
+                <h3>Prinsip Dasar</h3>
+                <p>GPL v3 dibangun atas filosofi bahwa pengguna harus memiliki kontrol penuh atas software yang mereka gunakan. Ini melindungi dari praktik yang dapat membatasi kebebasan pengguna di masa depan.</p>
+            </div>
+
+            <!-- Freedoms Section -->
+            <div id="freedoms" class="section">
+                <h2>Empat Kebebasan Fundamental</h2>
+
+                <div class="key-points">
+                    <div class="key-point">
+                        <h4>Kebebasan 0: Menjalankan Program</h4>
+                        <p>Hak untuk menjalankan program untuk tujuan apapun tanpa pembatasan.</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>Kebebasan 1: Mempelajari dan Memodifikasi</h4>
+                        <p>Hak untuk mempelajari cara kerja program dan mengubahnya sesuai kebutuhan. Akses ke source code adalah prasyarat.</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>Kebebasan 2: Mendistribusikan Salinan</h4>
+                        <p>Hak untuk mendistribusikan salinan program kepada orang lain, baik gratis maupun berbayar.</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>Kebebasan 3: Mendistribusikan Modifikasi</h4>
+                        <p>Hak untuk mendistribusikan versi modifikasi kepada orang lain, sehingga seluruh komunitas dapat merasakan manfaat perubahan.</p>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <h4>Mengapa Kebebasan Ini Penting?</h4>
+                    <p>Kebebasan ini memastikan bahwa pengguna tidak tergantung pada vendor tertentu dan dapat mengadaptasi software sesuai kebutuhan mereka. Ini juga mendorong inovasi dan kolaborasi dalam komunitas.</p>
+                </div>
+            </div>
+
+            <!-- Obligations Section -->
+            <div id="obligations" class="section">
+                <h2>Kewajiban Saat Menggunakan GPL v3</h2>
+
+                <h3>Saat Mendistribusikan Software</h3>
+                <ul>
+                    <li>Menyertakan teks lisensi GPL v3 lengkap</li>
+                    <li>Menyediakan source code atau cara untuk mendapatkannya</li>
+                    <li>Mempertahankan semua pemberitahuan hak cipta</li>
+                    <li>Menyertakan informasi instalasi untuk User Products</li>
+                </ul>
+
+                <h3>Saat Memodifikasi Software</h3>
+                <ul>
+                    <li>Menandai dengan jelas bagian yang telah dimodifikasi</li>
+                    <li>Menyertakan tanggal modifikasi</li>
+                    <li>Melisensikan seluruh karya dengan GPL v3</li>
+                    <li>Tidak menambahkan pembatasan tambahan</li>
+                </ul>
+
+                <div class="warning">
+                    <h4>⚠️ Peringatan Penting</h4>
+                    <p>Jika Anda menggabungkan kode GPL dengan kode proprietary dalam satu program, seluruh program harus dilisensikan dengan GPL. Ini disebut efek "viral" dari GPL.</p>
+                </div>
+
+                <h3>Pengecualian dan Fleksibilitas</h3>
+                <div class="highlight">
+                    <p>GPL v3 memungkinkan penggunaan "System Libraries" dan menyediakan mekanisme untuk menambahkan "Additional Permissions" yang dapat memberikan fleksibilitas lebih dalam kondisi tertentu.</p>
+                </div>
+            </div>
+
+            <!-- Important Terms Section -->
+            <div id="terms" class="section">
+                <h2>Ketentuan Penting GPL v3</h2>
+
+                <h3>Perlindungan Anti-Tivoization</h3>
+                <div class="highlight">
+                    <p>GPL v3 mencegah "tivoization" - praktik dimana hardware dirancang untuk menolak menjalankan versi modifikasi dari software GPL yang ada di dalamnya, meskipun source code tersedia.</p>
+                </div>
+
+                <h3>Perlindungan Paten</h3>
+                <ul>
+                    <li>Kontributor memberikan lisensi paten untuk klaim paten esensial mereka</li>
+                    <li>Perlindungan dari lisensi paten diskriminatif</li>
+                    <li>Mekanisme untuk menangani sengketa paten</li>
+                </ul>
+
+                <h3>Kompatibilitas dengan AGPL</h3>
+                <div class="highlight">
+                    <p>GPL v3 kompatibel dengan GNU Affero GPL v3, memungkinkan kombinasi kode dari kedua lisensi dalam satu program.</p>
+                </div>
+
+                <h3>Terminasi dan Pemulihan Lisensi</h3>
+                <ul>
+                    <li>Pelanggaran lisensi menyebabkan terminasi otomatis</li>
+                    <li>Mekanisme pemulihan jika pelanggaran dihentikan</li>
+                    <li>Kesempatan untuk memperbaiki pelanggaran pertama</li>
+                </ul>
+
+                <div class="warning">
+                    <h4>Tidak Ada Garansi</h4>
+                    <p>Software GPL didistribusikan "sebagaimana adanya" tanpa garansi apapun. Pengembang tidak bertanggung jawab atas kerusakan yang mungkin timbul.</p>
+                </div>
+            </div>
+
+            <!-- Comparison Section -->
+            <div id="comparison" class="section">
+                <h2>Perbandingan dengan Lisensi Lain</h2>
+
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspek</th>
+                                <th>GPL v3</th>
+                                <th>MIT</th>
+                                <th>Apache 2.0</th>
+                                <th>BSD</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Copyleft</td>
+                                <td>Ya, kuat</td>
+                                <td>Tidak</td>
+                                <td>Tidak</td>
+                                <td>Tidak</td>
+                            </tr>
+                            <tr>
+                                <td>Source Code</td>
+                                <td>Wajib disediakan</td>
+                                <td>Tidak wajib</td>
+                                <td>Tidak wajib</td>
+                                <td>Tidak wajib</td>
+                            </tr>
+                            <tr>
+                                <td>Perlindungan Paten</td>
+                                <td>Ya</td>
+                                <td>Tidak</td>
+                                <td>Ya</td>
+                                <td>Tidak</td>
+                            </tr>
+                            <tr>
+                                <td>Kompatibilitas Komersial</td>
+                                <td>Terbatas</td>
+                                <td>Penuh</td>
+                                <td>Penuh</td>
+                                <td>Penuh</td>
+                            </tr>
+                            <tr>
+                                <td>Kompleksitas</td>
+                                <td>Tinggi</td>
+                                <td>Rendah</td>
+                                <td>Sedang</td>
+                                <td>Rendah</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>Keuntungan GPL v3</h4>
+                        <ul>
+                            <li>Melindungi kebebasan pengguna</li>
+                            <li>Mencegah proprietary fork</li>
+                            <li>Komunitas yang kuat</li>
+                            <li>Perlindungan paten</li>
+                            <li>Anti-tivoization</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>Keterbatasan GPL v3</h4>
+                        <ul>
+                            <li>Tidak kompatibel dengan proprietary</li>
+                            <li>Kompleksitas hukum</li>
+                            <li>Dapat mengurangi adopsi komersial</li>
+                            <li>Efek "viral"</li>
+                            <li>Pembatasan dalam embed systems</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Implementation Section -->
+            <div id="implementation" class="section">
+                <h2>Cara Mengimplementasikan GPL v3</h2>
+
+                <h3>Langkah-langkah Menerapkan GPL v3</h3>
+                <ul>
+                    <li>Tambahkan pemberitahuan hak cipta di setiap file source</li>
+                    <li>Sertakan salinan lengkap lisensi GPL v3</li>
+                    <li>Buat file COPYING atau LICENSE</li>
+                    <li>Update dokumentasi dan README</li>
+                    <li>Pastikan kompatibilitas dengan dependensi</li>
+                </ul>
+
+                <h3>Template Header untuk File Source</h3>
+                <div class="highlight">
+                    <pre><code>&lt;one line to give the program's name and brief description&gt;
+Copyright (C) &lt;year&gt; &lt;name of author&gt;
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.</code></pre>
+                </div>
+
+                <h3>Hal-hal yang Perlu Diperhatikan</h3>
+                <div class="warning">
+                    <h4>Sebelum Memilih GPL v3</h4>
+                    <p>Pastikan Anda memahami implikasi jangka panjang. GPL v3 adalah komitmen untuk menjaga software tetap bebas selamanya. Pertimbangkan dampaknya terhadap model bisnis dan strategi pengembangan Anda.</p>
+                </div>
+
+                <ul>
+                    <li>Evaluasi semua dependensi untuk kompatibilitas lisensi</li>
+                    <li>Pertimbangkan dampak terhadap kontribusi komersial</li>
+                    <li>Siapkan infrastruktur untuk menyediakan source code</li>
+                    <li>Dokumentasikan cara mendapatkan source code</li>
+                    <li>Pastikan tim memahami kewajiban GPL</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Add smooth scrolling
+        document.addEventListener('DOMContentLoaded', function() {
+            const keyPoints = document.querySelectorAll('.key-point');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.transform = 'translateY(-5px)';
+                        entry.target.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.2)';
+                    }
+                });
+            });
+
+            keyPoints.forEach(point => {
+                observer.observe(point);
+            });
+        });
+    </script>
+</body>
+</html>
